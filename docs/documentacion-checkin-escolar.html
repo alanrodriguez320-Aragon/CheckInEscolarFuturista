@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentacion - CheckIn Escolar</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --paper: #ffffff;
+      --paper-2: #f8fafc;
+      --ink: #111827;
+      --muted: #667085;
+      --line: #d9dee8;
+      --blue: #007aff;
+      --indigo: #5856d6;
+      --green: #34c759;
+      --yellow: #ffcc00;
+      --red: #ff3b30;
+      --shadow: 0 18px 50px rgba(17, 24, 39, 0.08);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at top left, rgba(0, 122, 255, 0.10), transparent 34rem),
+        linear-gradient(180deg, #ffffff 0%, var(--bg) 56%, #eef2f7 100%);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.58;
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page {
+      width: min(1160px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 64px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+      gap: 24px;
+      align-items: stretch;
+      min-height: 360px;
+      padding: 34px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(217, 222, 232, 0.92);
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .hero h1 {
+      margin: 0;
+      max-width: 820px;
+      font-size: clamp(2.35rem, 6vw, 5.1rem);
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+    }
+
+    .hero p {
+      max-width: 760px;
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 12px;
+      margin-bottom: 18px;
+      border-radius: 999px;
+      background: #eef6ff;
+      color: var(--blue);
+      font-size: 0.86rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .hero-panel {
+      display: grid;
+      gap: 14px;
+      align-content: center;
+      padding: 22px;
+      border-radius: 26px;
+      background: linear-gradient(180deg, #ffffff 0%, #f7f9fc 100%);
+      border: 1px solid var(--line);
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .mini-metric {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--paper);
+    }
+
+    .mini-metric b {
+      display: block;
+      font-size: 1.6rem;
+      line-height: 1;
+    }
+
+    .mini-metric span {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 650;
+    }
+
+    .blue { color: var(--blue); }
+    .indigo { color: var(--indigo); }
+    .green { color: var(--green); }
+    .yellow { color: #b38600; }
+    .red { color: var(--red); }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 22px 0;
+    }
+
+    .nav a {
+      padding: 10px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--ink);
+      font-size: 0.92rem;
+      box-shadow: 0 8px 24px rgba(17, 24, 39, 0.04);
+    }
+
+    section {
+      margin-top: 24px;
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 12px 34px rgba(17, 24, 39, 0.05);
+    }
+
+    section h2 {
+      margin: 0 0 12px;
+      font-size: clamp(1.45rem, 3vw, 2.2rem);
+      letter-spacing: -0.03em;
+    }
+
+    section h3 {
+      margin: 22px 0 8px;
+      font-size: 1.15rem;
+    }
+
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      max-width: 860px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .card {
+      min-height: 124px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--paper);
+    }
+
+    .card strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--paper);
+    }
+
+    .step-number {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      color: #fff;
+      background: var(--blue);
+      font-weight: 900;
+    }
+
+    .step h3 {
+      margin: 0 0 4px;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    details {
+      margin-top: 12px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--paper);
+      overflow: hidden;
+    }
+
+    summary {
+      cursor: pointer;
+      padding: 15px 18px;
+      font-weight: 850;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::before {
+      content: "+";
+      display: inline-grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      margin-right: 10px;
+      border-radius: 50%;
+      color: #fff;
+      background: var(--blue);
+      font-weight: 900;
+    }
+
+    details[open] summary::before {
+      content: "-";
+      background: var(--indigo);
+    }
+
+    .details-body {
+      padding: 0 18px 18px;
+      color: var(--muted);
+    }
+
+    pre {
+      margin: 12px 0 0;
+      padding: 18px;
+      overflow: auto;
+      border-radius: 16px;
+      border: 1px solid #dbe3ef;
+      background: #0f172a;
+      color: #e5eefc;
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    code {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+
+    .inline-code {
+      padding: 2px 6px;
+      border-radius: 7px;
+      background: #eef2f7;
+      color: #334155;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font-size: 0.92em;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .tag {
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .warning {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid #ffe08a;
+      background: #fff8d7;
+      color: #6a5200;
+      font-weight: 700;
+    }
+
+    .footer {
+      margin-top: 24px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 24px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .page {
+        width: min(100% - 20px, 1160px);
+        padding-top: 12px;
+      }
+
+      section {
+        padding: 20px;
+      }
+
+      .hero {
+        padding: 20px;
+        border-radius: 24px;
+      }
+
+      .metric-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <div class="eyebrow">Documentacion del prototipo Android</div>
+        <h1>CheckIn Escolar</h1>
+        <p>
+          Documento HTML listo para abrirse en cualquier navegador. Resume el prompt principal,
+          los ajustes solicitados y la implementacion final de la app sin duplicar toda la conversacion.
+        </p>
+        <div class="tag-list" aria-label="Tecnologias usadas">
+          <span class="tag">Kotlin</span>
+          <span class="tag">Jetpack Compose</span>
+          <span class="tag">Material Design 3</span>
+          <span class="tag">Navigation Compose</span>
+          <span class="tag">Datos demo</span>
+          <span class="tag">UI clara estilo iOS</span>
+        </div>
+      </div>
+      <aside class="hero-panel" aria-label="Resumen del resultado">
+        <div class="metric-grid">
+          <div class="mini-metric"><b class="blue">12</b><span>Pantallas clave</span></div>
+          <div class="mini-metric"><b class="green">100%</b><span>Compose UI</span></div>
+          <div class="mini-metric"><b class="indigo">MD3</b><span>Sistema visual</span></div>
+          <div class="mini-metric"><b class="yellow">Demo</b><span>Flujo navegable</span></div>
+        </div>
+      </aside>
+    </header>
+
+    <nav class="nav" aria-label="Indice">
+      <a href="#prompt-principal">Prompt principal</a>
+      <a href="#cambios">Cambios solicitados</a>
+      <a href="#resultado">Resultado final</a>
+      <a href="#estructura">Estructura</a>
+      <a href="#codigo">Codigo desplegable</a>
+      <a href="#validacion">Validacion</a>
+    </nav>
+
+    <section id="prompt-principal">
+      <h2>Prompt principal usado para crear la app</h2>
+      <p class="lead">
+        Version resumida y sanitizada del requerimiento inicial. Se omiten rutas locales,
+        correos, cuentas, nombres personales y cualquier instruccion ajena al resultado final de la app.
+      </p>
+
+      <details open>
+        <summary>Super prompt sintetizado</summary>
+        <div class="details-body">
+          <pre><code>Crear una app Android nueva llamada "CheckIn Escolar" usando:
+- Kotlin
+- Jetpack Compose
+- Material Design 3
+- Navigation Compose
+- Arquitectura sencilla: screens, components, ui/theme, data/demo
+- Sin XML para pantallas principales
+- Proyecto listo para abrirse en Android Studio
+
+Concepto:
+Una app inteligente de pase de lista escolar para alumnos y profesores.
+Debe permitir login, seleccion de rol, control de clases, asistencia con GPS,
+codigos QR, registro en tiempo real, reportes visuales y calculo de asistencia/puntualidad.
+
+Diseño:
+- Estilo moderno, tecnologico y profesional
+- Tarjetas con jerarquia clara
+- Componentes reutilizables
+- Buen contraste y accesibilidad
+- Datos demo consistentes
+- Flujo real de navegacion
+
+Pantallas minimas:
+1. Splash / bienvenida
+2. Login institucional simulado
+3. Seleccion de rol
+4. Dashboard del profesor
+5. Crear clase
+6. Codigo QR de clase
+7. Registro / lista de alumnos
+8. Configuracion de horarios
+9. Panel del alumno
+10. Registro de asistencia en tiempo real
+11. Reportes de asistencia
+12. GPS / validacion de ubicacion
+
+Reglas:
+- Mantener datos demo separados
+- Dejar integraciones reales como TODO claro
+- No dejar pantallas vacias
+- Usar componentes reutilizables
+- Agregar previews importantes
+- Compilar al finalizar</code></pre>
+        </div>
+      </details>
+    </section>
+
+    <section id="cambios">
+      <h2>Cambios solicitados durante el desarrollo</h2>
+      <p class="lead">
+        Estos son los ajustes importantes que modificaron el resultado visual y tecnico de la app.
+      </p>
+
+      <div class="timeline">
+        <article class="step">
+          <div class="step-number">1</div>
+          <div>
+            <h3>Correccion de compatibilidad con Android Studio</h3>
+            <p>
+              Se ajusto el proyecto para sincronizar correctamente con la version de Android Studio usada:
+              AGP compatible y Gradle Wrapper incluido.
+            </p>
+          </div>
+        </article>
+
+        <article class="step">
+          <div class="step-number">2</div>
+          <div>
+            <h3>Texto legible en toda la app</h3>
+            <p>
+              Se corrigio el color heredado de texto para evitar textos negros sobre fondos oscuros.
+              La solucion se hizo desde tema, tarjetas y contenido local de Compose.
+            </p>
+          </div>
+        </article>
+
+        <article class="step">
+          <div class="step-number">3</div>
+          <div>
+            <h3>Mejora del apartado de profesor</h3>
+            <p>
+              Se rediseño la tarjeta superior del profesor con estado verificado, chips compactos
+              y metricas mas limpias para evitar cortes de texto.
+            </p>
+          </div>
+        </article>
+
+        <article class="step">
+          <div class="step-number">4</div>
+          <div>
+            <h3>Paleta clara estilo Apple/iOS</h3>
+            <p>
+              Se cambio la base visual a fondo blanco y grises suaves. Los colores vivos se reservaron
+              para estadisticas, estados, graficas, progreso y metricas.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="resultado">
+      <h2>Resultado final implementado</h2>
+      <p class="lead">
+        La app quedo como prototipo avanzado navegable, con informacion demo y estructura preparada
+        para conectar autenticacion, GPS, escaneo QR y backend en una siguiente fase.
+      </p>
+
+      <div class="cards">
+        <div class="card">
+          <strong>Flujo de acceso</strong>
+          <p>Splash, login institucional simulado y seleccion de rol Alumno / Profesor.</p>
+        </div>
+        <div class="card">
+          <strong>Modulo profesor</strong>
+          <p>Dashboard, creacion de clases, QR, registro de alumnos, horarios y reportes.</p>
+        </div>
+        <div class="card">
+          <strong>Modulo alumno</strong>
+          <p>Panel personal, clases registradas, cuenta regresiva, escaneo QR demo y GPS simulado.</p>
+        </div>
+        <div class="card">
+          <strong>Asistencia live</strong>
+          <p>Estados de puntual, tarde, falta y pendiente con indicadores visuales.</p>
+        </div>
+        <div class="card">
+          <strong>Analitica</strong>
+          <p>Metricas, barras, donut y tabla resumida por alumno.</p>
+        </div>
+        <div class="card">
+          <strong>Diseno final</strong>
+          <p>Base clara tipo iOS, tarjetas blancas y colores RGB solo para datos importantes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="estructura">
+      <h2>Orden de carpetas creadas</h2>
+      <p class="lead">
+        Estructura principal del proyecto Android. Se muestran los archivos que conforman la app
+        y que permiten abrirla correctamente en Android Studio.
+      </p>
+
+      <details open>
+        <summary>Arbol del proyecto</summary>
+        <div class="details-body">
+          <pre><code>CheckInEscolarFuturista/
+├─ app/
+│  ├─ build.gradle.kts
+│  └─ src/main/
+│     ├─ AndroidManifest.xml
+│     ├─ java/com/example/checkinescolar/
+│     │  ├─ MainActivity.kt
+│     │  ├─ components/
+│     │  │  └─ FuturisticComponents.kt
+│     │  ├─ data/demo/
+│     │  │  ├─ DemoRepository.kt
+│     │  │  ├─ Models.kt
+│     │  │  └─ SimulatedIntegrations.kt
+│     │  ├─ navigation/
+│     │  │  └─ CheckInNavigation.kt
+│     │  ├─ screens/
+│     │  │  ├─ AnalyticsScreens.kt
+│     │  │  ├─ OnboardingScreens.kt
+│     │  │  ├─ PreviewScreens.kt
+│     │  │  ├─ StudentScreens.kt
+│     │  │  └─ TeacherScreens.kt
+│     │  └─ ui/theme/
+│     │     ├─ Color.kt
+│     │     ├─ Theme.kt
+│     │     └─ Type.kt
+│     └─ res/values/
+│        ├─ strings.xml
+│        └─ styles.xml
+├─ docs/
+│  └─ documentacion-checkin-escolar.html
+├─ gradle/wrapper/
+│  ├─ gradle-wrapper.jar
+│  └─ gradle-wrapper.properties
+├─ .gitignore
+├─ README.md
+├─ build.gradle.kts
+├─ gradle.properties
+├─ gradlew
+├─ gradlew.bat
+└─ settings.gradle.kts</code></pre>
+        </div>
+      </details>
+    </section>
+
+    <section id="codigo">
+      <h2>Codigo utilizado en formato desplegable</h2>
+      <p class="lead">
+        Fragmentos representativos del resultado final. No se incluye todo el codigo completo para
+        mantener la documentacion enfocada y facil de revisar.
+      </p>
+
+      <details>
+        <summary>Gradle raiz</summary>
+        <div class="details-body">
+          <p>Define plugins principales y versiones compatibles con Android Studio.</p>
+          <pre><code>plugins {
+    id("com.android.application") version "8.9.1" apply false
+    id("org.jetbrains.kotlin.android") version "2.0.21" apply false
+    id("org.jetbrains.kotlin.plugin.compose") version "2.0.21" apply false
+}</code></pre>
+        </div>
+      </details>
+
+      <details>
+        <summary>Gradle del modulo app</summary>
+        <div class="details-body">
+          <p>Configura Kotlin, Compose, Material 3 y Navigation Compose.</p>
+          <pre><code>plugins {
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
+    id("org.jetbrains.kotlin.plugin.compose")
+}
+
+android {
+    namespace = "com.example.checkinescolar"
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId = "com.example.checkinescolar"
+        minSdk = 26
+        targetSdk = 36
+        versionCode = 1
+        versionName = "1.0"
+    }
+
+    buildFeatures {
+        compose = true
+    }
+}</code></pre>
+        </div>
+      </details>
+
+      <details>
+        <summary>Tema claro estilo iOS</summary>
+        <div class="details-body">
+          <p>Base blanca, texto oscuro y colores vivos reservados para informacion visual.</p>
+          <pre><code>val Midnight = Color(0xFFF7F8FB)
+val DeepSpace = Color(0xFFFFFFFF)
+val Panel = Color(0xFFFFFFFF)
+val PanelHigh = Color(0xFFF1F4F8)
+val NeonCyan = Color(0xFF007AFF)
+val ElectricBlue = Color(0xFF5856D6)
+val AttendanceGreen = Color(0xFF34C759)
+val PunctualYellow = Color(0xFFFFCC00)
+val AbsenceRed = Color(0xFFFF3B30)
+val TextPrimary = Color(0xFF111827)
+val TextMuted = Color(0xFF667085)</code></pre>
+        </div>
+      </details>
+
+      <details>
+        <summary>Navegacion Compose</summary>
+        <div class="details-body">
+          <p>Rutas principales que conectan todo el flujo de la aplicacion.</p>
+          <pre><code>object Routes {
+    const val Splash = "splash"
+    const val Login = "login"
+    const val Role = "role"
+    const val TeacherDashboard = "teacher_dashboard"
+    const val CreateClass = "create_class"
+    const val Qr = "qr"
+    const val Registry = "registry"
+    const val Schedule = "schedule"
+    const val StudentDashboard = "student_dashboard"
+    const val Live = "live"
+    const val Reports = "reports"
+    const val Gps = "gps"
+}</code></pre>
+        </div>
+      </details>
+
+      <details>
+        <summary>Datos demo separados</summary>
+        <div class="details-body">
+          <p>
+            El repositorio demo centraliza usuarios, clases, alumnos, horarios y datos de graficas
+            para facilitar una futura conexion a backend.
+          </p>
+          <pre><code>object DemoRepository {
+    val classes = listOf(
+        SchoolClass(
+            id = "math-iv",
+            subject = "Matematicas IV",
+            room = "Aula B-204",
+            days = listOf("Lun", "Mie", "Vie"),
+            startTime = "08:00",
+            endTime = "09:30",
+            toleranceMinutes = 10,
+            totalStudents = 34,
+            presentNow = 29,
+            attendanceRate = 91,
+            qrToken = "CHK-MAT-204-08",
+            accentColor = 0xFF00D9FF
+        )
+    )
+}</code></pre>
+        </div>
+      </details>
+
+      <details>
+        <summary>Componentes reutilizables</summary>
+        <div class="details-body">
+          <p>
+            Las tarjetas, metricas, chips, filas de alumnos y graficas se concentran en componentes
+            para mantener consistencia visual.
+          </p>
+          <pre><code>@Composable
+fun GlassCard(
+    modifier: Modifier = Modifier,
+    accent: Color = NeonCyan,
+    onClick: (() -&gt; Unit)? = null,
+    content: @Composable ColumnScope.() -&gt; Unit
+) {
+    val shape = RoundedCornerShape(22.dp)
+    val colors = CardDefaults.cardColors(
+        containerColor = MaterialTheme.colorScheme.surface,
+        contentColor = TextPrimary
+    )
+
+    Card(
+        modifier = modifier.fillMaxWidth(),
+        shape = shape,
+        colors = colors,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            content = content
+        )
+    }
+}</code></pre>
+        </div>
+      </details>
+
+      <details>
+        <summary>Dashboard del profesor</summary>
+        <div class="details-body">
+          <p>
+            Pantalla de control con resumen, perfil verificado, metricas y accesos rapidos.
+            Los datos personales exactos no se documentan aqui.
+          </p>
+          <pre><code>@Composable
+fun TeacherDashboardScreen(
+    classes: List&lt;SchoolClass&gt;,
+    onCreateClass: () -&gt; Unit,
+    onQr: () -&gt; Unit,
+    onRegistry: () -&gt; Unit,
+    onSchedule: () -&gt; Unit,
+    onLive: () -&gt; Unit,
+    onReports: () -&gt; Unit
+) {
+    val totalStudents = classes.sumOf { it.totalStudents }
+    val presentNow = classes.sumOf { it.presentNow }
+
+    TechFrame {
+        LazyColumn(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            item { ScreenHeader("Panel del profesor", "Centro de control docente.") }
+            item { /* Tarjeta de perfil verificado */ }
+            item { /* Metricas de clases, alumnos, asistencia y live */ }
+            item { /* Accesos rapidos */ }
+            items(classes) { classItem -&gt; ClassCard(classItem = classItem) }
+        }
+    }
+}</code></pre>
+        </div>
+      </details>
+
+      <details>
+        <summary>TODOs de integracion futura</summary>
+        <div class="details-body">
+          <p>Las integraciones reales quedaron separadas como capa simulada para crecer el prototipo.</p>
+          <pre><code>object SimulatedIntegrations {
+    const val googleSignInTodo =
+        "TODO: conectar Google Identity Services/Firebase Auth."
+
+    const val gpsValidationTodo =
+        "TODO: reemplazar validacion simulada por geolocalizacion real."
+
+    const val qrScannerTodo =
+        "TODO: conectar CameraX + ML Kit Barcode Scanning."
+
+    const val realtimeTodo =
+        "TODO: conectar asistencia en tiempo real con backend."
+}</code></pre>
+        </div>
+      </details>
+    </section>
+
+    <section id="validacion">
+      <h2>Validacion tecnica</h2>
+      <p class="lead">
+        El proyecto se valido con el Gradle Wrapper incluido. Esto confirma que Android Studio puede
+        compilar el modulo principal de la app.
+      </p>
+
+      <details open>
+        <summary>Comando de validacion</summary>
+        <div class="details-body">
+          <pre><code>./gradlew :app:assembleDebug --stacktrace</code></pre>
+          <p>Resultado esperado: <span class="inline-code">BUILD SUCCESSFUL</span></p>
+        </div>
+      </details>
+
+      <div class="warning">
+        Nota: esta documentacion omite deliberadamente cualquier proceso de publicacion externa,
+        credenciales, cuentas, correos, rutas locales o datos personales.
+      </div>
+    </section>
+
+    <p class="footer">
+      CheckIn Escolar - Documentacion del prototipo Android generado con Kotlin y Jetpack Compose.
+    </p>
+  </main>
+</body>
+</html>
